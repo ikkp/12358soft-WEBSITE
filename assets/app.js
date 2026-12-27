@@ -534,6 +534,42 @@
     link.addEventListener("blur", off);
   });
 
+  /* ---------- ενότητα «Εικόνες»: μεγέθυνση (lightbox) ---------- */
+  var shots = $$("[data-shot]");
+  if (shots.length) {
+    var lb = document.createElement("dialog");
+    lb.className = "lightbox";
+    lb.innerHTML = '<img alt=""><button class="lb-close" type="button" aria-label="Κλείσιμο">×</button>' +
+      '<button class="lb-prev" type="button" aria-label="Προηγούμενη">‹</button>' +
+      '<button class="lb-next" type="button" aria-label="Επόμενη">›</button>';
+    document.body.appendChild(lb);
+    var lbImg = lb.querySelector("img"), lbIdx = 0;
+    var lbShow = function (i) {
+      lbIdx = (i + shots.length) % shots.length;
+      lbImg.src = shots[lbIdx].getAttribute("href");
+      lbImg.alt = shots[lbIdx].querySelector("img") ? shots[lbIdx].querySelector("img").alt : "";
+    };
+    shots.forEach(function (a, i) {
+      a.addEventListener("click", function (ev) {
+        if (ev.metaKey || ev.ctrlKey) return;
+        ev.preventDefault();
+        lbShow(i);
+        lb.showModal();
+        document.body.style.overflow = "hidden";
+      });
+    });
+    lb.querySelector(".lb-close").addEventListener("click", function () { lb.close(); });
+    lb.querySelector(".lb-prev").addEventListener("click", function (ev) { ev.stopPropagation(); lbShow(lbIdx - 1); });
+    lb.querySelector(".lb-next").addEventListener("click", function (ev) { ev.stopPropagation(); lbShow(lbIdx + 1); });
+    lb.addEventListener("click", function (ev) { if (ev.target === lb) lb.close(); });
+    lb.addEventListener("close", function () { document.body.style.overflow = ""; });
+    document.addEventListener("keydown", function (ev) {
+      if (!lb.open) return;
+      if (ev.key === "ArrowRight") lbShow(lbIdx + 1);
+      if (ev.key === "ArrowLeft") lbShow(lbIdx - 1);
+    });
+  }
+
   /* ---------- external links ---------- */
   $$('a[href^="http"]').forEach(function (a) {
     if (a.hostname && a.hostname !== location.hostname && !a.getAttribute("rel")) {
