@@ -383,7 +383,8 @@
     var cards = $$("[data-cat]", grid);
     var shown = 0;
     cards.forEach(function (card) {
-      var match = cat === "*" || card.getAttribute("data-cat") === cat;
+      var match = cat === "*" ||
+                  (card.getAttribute("data-cat") || "").split("|").indexOf(cat) !== -1;
       card.hidden = !match;
       if (match) shown++;
     });
