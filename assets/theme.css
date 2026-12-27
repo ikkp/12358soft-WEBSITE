@@ -772,6 +772,7 @@ body.sticky-active { padding-bottom: 78px; }
 /* ---------- post page ---------- */
 .page-404 h1 { font-size: clamp(2.05rem, 4vw, 3.2rem); line-height: 1.07; letter-spacing: -.036em; }
 .post-head { padding: clamp(38px, 5vw, 66px) 0 clamp(20px, 3vw, 34px); }
+.post-head-inner { max-width: var(--prose); }
 .post-head h1 { margin: .7rem 0 1rem; }
 .post-head .lead { margin-bottom: 1.2rem; }
 .byline { color: var(--muted-2); font-size: .84rem; }
