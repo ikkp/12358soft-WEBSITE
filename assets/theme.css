@@ -599,7 +599,7 @@ html[data-theme="light"] .hero-bg::after {
 .post-excerpt { color: var(--muted); font-size: .88rem; flex: 1; }
 .read-more { font-size: .82rem; font-weight: 600; color: var(--accent); margin-top: 2px; }
 .post-card.is-featured { display: grid; grid-template-columns: 1.15fr 1fr; }
-.post-card.is-featured .post-media { aspect-ratio: auto; height: 100%; min-height: 320px; }
+.post-card.is-featured .post-media { aspect-ratio: 16 / 9; height: auto; min-height: 0; align-self: center; }
 .post-card.is-featured .post-body { padding: 34px; justify-content: center; }
 .post-card.is-featured .post-excerpt { flex: none; }
 .post-card.is-featured h3 { font-size: clamp(1.3rem, 2.2vw, 1.7rem); }
@@ -775,8 +775,8 @@ body.sticky-active { padding-bottom: 78px; }
 .post-head .lead { margin-bottom: 1.2rem; }
 .byline { color: var(--muted-2); font-size: .84rem; }
 .byline b { color: var(--text-2); }
-.post-hero { width: min(1100px, 100% - 40px); margin: 0 auto 8px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); }
-.post-hero img { width: 100%; aspect-ratio: 2.35 / 1; object-fit: cover; }
+.post-hero { width: min(960px, 100% - 40px); margin: 0 auto 8px; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); }
+.post-hero img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 .post-hero + .section { padding-top: clamp(36px, 4vw, 56px); }
 .author-box {
   display: flex; gap: 16px; align-items: center; padding: 22px; margin: 10px 0 0;
