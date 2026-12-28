@@ -1117,7 +1117,7 @@ html[data-theme="light"] .toc { border-left-color: rgba(10, 16, 32, .08); }
   scroll-behavior: smooth; padding: 4px 2px 18px; scrollbar-width: thin;
   scrollbar-color: var(--line-strong) transparent; -webkit-overflow-scrolling: touch;
 }
-.p-scroller > * { flex: 0 0 min(360px, 84vw); scroll-snap-align: start; }
+.p-scroller > * { flex: 0 0 min(360px, 84vw); scroll-snap-align: start; zoom: .85; }
 .p-scroller::-webkit-scrollbar { height: 8px; }
 .p-scroller::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 99px; }
 .p-scroller::-webkit-scrollbar-track { background: transparent; }
