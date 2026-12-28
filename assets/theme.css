@@ -234,7 +234,10 @@ html[data-theme="light"] .theme-btn .i-moon { display: block; }
   background: linear-gradient(140deg, #FFB020, #FF8A00); display: inline-grid; place-items: center; flex: none; }
 .brand-mark svg { width: 74%; height: 74%; }
 .brand-mark img { width: 100%; height: 100%; display: block; object-fit: cover; border-radius: inherit; }
-.footer-iria { display: block; width: 78px; height: 78px; border-radius: 14px; margin-top: 14px; }
+.footer-iria { display: block; width: 86px; height: 86px; margin-top: 14px; }
+.footer-iria.ink-black { display: none; }
+html[data-theme="light"] .footer-iria.ink-white { display: none; }
+html[data-theme="light"] .footer-iria.ink-black { display: block; }
 .nav { display: flex; gap: 4px; margin-left: 10px; flex: 1; }
 .nav-link {
   position: relative; padding: 9px 12px; border-radius: 10px;
