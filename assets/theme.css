@@ -165,6 +165,8 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 18px); }
 .sec-head { max-width: 720px; margin-bottom: 34px; }
 .sec-head h2 { margin-bottom: .5rem; }
 .sec-lead { color: var(--muted); font-size: 1.03rem; max-width: 62ch; }
+.sec-lead a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.sec-lead a:hover { text-decoration-thickness: 2px; }
 .page-intro { max-width: 62ch; color: var(--muted); margin: 0 auto 40px; text-align: center; }
 
 .grid { display: grid; gap: 20px; }
