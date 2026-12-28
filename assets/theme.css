@@ -638,6 +638,26 @@ html[data-theme="light"] .hero-bg::after {
 .buy-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 22px; }
 .buy-actions.stack { flex-direction: column; align-items: flex-start; }
 .buy-actions.stack .btn { min-width: 250px; justify-content: center; }
+/* Hero προϊόντος (σχέδιο χρήστη): τίτλος αριστερά · δεξιά εικόνα + κουμπιά · κάτω τιμή, χαρακτηριστικά 2 στήλες, τεχνικά στοιχεία */
+.buy-hero { display: grid; grid-template-columns: minmax(0, 1fr) 250px;
+  grid-template-areas: "head side" "price side" "feats feats" "trust trust";
+  column-gap: clamp(28px, 4vw, 56px); row-gap: 16px; align-items: start;
+  position: relative; z-index: 1; }
+.buy-hero.no-media { grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "head" "price" "side" "feats" "trust"; }
+.buy-head { grid-area: head; max-width: 620px; }
+.buy-head h1 { margin: .35rem 0 .85rem; }
+.buy-head .lead { margin: 0; }
+.buy-side { grid-area: side; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.buy-hero .buy-media { width: 100%; max-width: 250px; aspect-ratio: 1 / 1; border-radius: 18px; }
+.buy-hero .buy-price { grid-area: price; margin: 0; }
+.buy-hero .checklist { grid-area: feats; margin: 6px 0 0; }
+.buy-hero .checklist.cols2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-flow: column;
+  column-gap: clamp(24px, 4vw, 56px); }
+.buy-hero .trust { grid-area: trust; margin: 10px 0 0;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.buy-hero .buy-actions.stack { margin: 0; align-items: stretch; }
+.buy-hero .buy-actions.stack .btn { width: 100%; min-width: 0; }
 .trust { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(118px, 1fr)); gap: 14px 20px; border-top: 1px solid var(--line); padding-top: 18px; margin-bottom: 22px; }
 .trust li { font-size: .74rem; color: var(--muted-2); display: flex; flex-direction: column; gap: 2px; }
 .trust b { color: var(--text-2); font-weight: 600; font-size: .82rem; }
@@ -1122,6 +1142,9 @@ html[data-theme="light"] .toc { border-left-color: rgba(10, 16, 32, .08); }
   .buy-grid { grid-template-columns: 1fr; }
   .buy-info { order: -1; }
   .dl-grid .buy-info { order: 0; }
+  .buy-hero { grid-template-columns: 1fr; grid-template-areas: "head" "price" "side" "feats" "trust"; }
+  .buy-hero .buy-media { max-width: 280px; }
+  .buy-hero .checklist.cols2 { grid-template-columns: 1fr; grid-auto-flow: row; }
   .stats { grid-template-columns: repeat(2, 1fr); }
   .stat:nth-child(3) { border-left: 0; }
   .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
