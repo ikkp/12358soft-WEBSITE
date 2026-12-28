@@ -526,7 +526,7 @@ html[data-theme="light"] .hero-bg::after {
 /* ---------- product cards ---------- */
 .p-card { display: flex; flex-direction: column; overflow: hidden; }
 .p-card:hover { transform: translateY(-4px); border-color: var(--line-strong); box-shadow: var(--shadow-2); }
-.p-card-media { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-2); }
+.p-card-media { display: block; position: relative; aspect-ratio: 2 / 1; overflow: hidden; background: var(--bg-2); }
 .p-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
 .p-card:hover .p-card-media img { transform: scale(1.04); }
 .p-card-shine {
