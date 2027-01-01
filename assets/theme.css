@@ -164,6 +164,8 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 18px); }
 .section-head { margin-bottom: 34px; }
 .sec-head { max-width: 720px; margin-bottom: 34px; }
 .sec-head h2 { margin-bottom: .5rem; }
+/* ενότητες χωρίς .sec-head (απλό κείμενο): ίδια απόσταση κάτω από τον τίτλο */
+.section .container > h2 { margin-bottom: .5rem; }
 .sec-lead { color: var(--muted); font-size: 1.03rem; max-width: 62ch; }
 .sec-lead a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 .sec-lead a:hover { text-decoration-thickness: 2px; }
@@ -865,6 +867,7 @@ body.sticky-active { padding-bottom: 78px; }
 
 /* ---------- prose ---------- */
 .prose { max-width: var(--prose); }
+.prose > :first-child { margin-top: 0; }
 .prose > * + * { margin-top: 1.05em; }
 .prose h2 { margin-top: 2.2em; scroll-margin-top: 100px; }
 .prose > h2:first-child { margin-top: 0; }
