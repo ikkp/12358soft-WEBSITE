@@ -1138,12 +1138,12 @@ html[data-theme="light"] .toc { border-left-color: rgba(10, 16, 32, .08); }
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .logo-track { display: flex; width: max-content; animation: logo-scroll 90s linear infinite; will-change: transform; }
-.logo-set { display: flex; align-items: center; gap: 72px; padding-right: 72px; }
+.logo-set { display: flex; align-items: center; gap: 50px; padding-right: 50px; }
 .logo-marquee-item { flex: none; display: flex; align-items: center; }
-.logo-marquee-item img { height: 60px; width: auto; display: block; opacity: .92; }
+.logo-marquee-item img { height: 75px; width: auto; display: block; opacity: .92; }
 html[data-theme="dark"] .logo-marquee-item img { opacity: .88; }
 @keyframes logo-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (max-width: 720px) { .logo-set { gap: 52px; padding-right: 52px; } .logo-marquee-item img { height: 47px; } }
+@media (max-width: 720px) { .logo-set { gap: 36px; padding-right: 36px; } .logo-marquee-item img { height: 59px; } }
 
 /* ---------- reveal ---------- */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s var(--ease), transform .55s var(--ease); }
