@@ -1137,15 +1137,13 @@ html[data-theme="light"] .toc { border-left-color: rgba(10, 16, 32, .08); }
 .logo-marquee { position: relative; overflow: hidden; padding: 2px 0;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.logo-track { display: flex; width: max-content; animation: logo-scroll 90s linear infinite; }
-.logo-marquee:hover .logo-track { animation-play-state: paused; }
-.logo-set { display: flex; align-items: center; gap: 58px; padding-right: 58px; }
+.logo-track { display: flex; width: max-content; animation: logo-scroll 90s linear infinite; will-change: transform; }
+.logo-set { display: flex; align-items: center; gap: 72px; padding-right: 72px; }
 .logo-marquee-item { flex: none; display: flex; align-items: center; }
-.logo-marquee-item img { height: 48px; width: auto; display: block; opacity: .58; filter: brightness(0); }
-html[data-theme="dark"] .logo-marquee-item img { opacity: .62; filter: brightness(0) invert(1); }
+.logo-marquee-item img { height: 60px; width: auto; display: block; opacity: .92; }
+html[data-theme="dark"] .logo-marquee-item img { opacity: .88; }
 @keyframes logo-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .logo-track { animation: none; } .logo-marquee { overflow-x: auto; } }
-@media (max-width: 720px) { .logo-set { gap: 42px; padding-right: 42px; } .logo-marquee-item img { height: 38px; } }
+@media (max-width: 720px) { .logo-set { gap: 52px; padding-right: 52px; } .logo-marquee-item img { height: 47px; } }
 
 /* ---------- reveal ---------- */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .55s var(--ease), transform .55s var(--ease); }
@@ -1217,6 +1215,8 @@ html[data-theme="dark"] .logo-marquee-item img { opacity: .62; filter: brightnes
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   .reveal { opacity: 1; transform: none; }
+  /* η κορδέλα εικονιδίων πελατών θέλουμε να κυλά πάντα */
+  .logo-track { animation: logo-scroll 90s linear infinite !important; }
 }
 
 /* ---------- print ---------- */
