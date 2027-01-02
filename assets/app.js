@@ -570,6 +570,67 @@
     });
   }
 
+  /* ---------- καρουζέλ «Εικόνες» προϊόντος ---------- */
+  $$("[data-carousel]").forEach(function (car) {
+    var track = $("[data-carousel-track]", car);
+    if (!track) return;
+    var slides = $$(".shot", track);
+    if (!slides.length) return;
+    var dotsBox = $("[data-carousel-dots]", car);
+    var dots = [];
+    var cur = 0;
+    function step() { return slides[0].getBoundingClientRect().width + 16; }
+    function paint() {
+      dots.forEach(function (d, i) {
+        d.classList.toggle("is-active", i === cur);
+        d.setAttribute("aria-current", i === cur ? "true" : "false");
+      });
+    }
+    function go(i, instant) {
+      cur = (i + slides.length) % slides.length;
+      track.scrollTo({ left: cur * step(), behavior: instant ? "auto" : "smooth" });
+      paint();
+    }
+    if (dotsBox) {
+      slides.forEach(function (_, i) {
+        var d = document.createElement("button");
+        d.type = "button"; d.className = "car-dot";
+        d.setAttribute("aria-label", "Εικόνα " + (i + 1));
+        d.addEventListener("click", function () { go(i); restart(); });
+        dotsBox.appendChild(d); dots.push(d);
+      });
+      paint();
+    }
+    $$("[data-carousel-nav]", car).forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        go(cur + Number(btn.getAttribute("data-carousel-nav") || 1)); restart();
+      });
+    });
+    var raf = 0;
+    track.addEventListener("scroll", function () {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(function () {
+        var i = Math.round(track.scrollLeft / step());
+        if (i !== cur && i >= 0 && i < slides.length) { cur = i; paint(); }
+      });
+    }, { passive: true });
+    var timer = null, paused = false;
+    function restart() {
+      if (timer) clearInterval(timer);
+      timer = slides.length > 1 ? setInterval(function () {
+        if (paused || document.hidden || $(".lightbox[open]")) return;
+        go(cur + 1);
+      }, 6000) : null;
+    }
+    car.addEventListener("mouseenter", function () { paused = true; });
+    car.addEventListener("mouseleave", function () { paused = false; });
+    car.addEventListener("pointerdown", function () {
+      paused = true;
+      setTimeout(function () { paused = false; }, 5000);
+    });
+    restart();
+  });
+
   /* ---------- external links ---------- */
   $$('a[href^="http"]').forEach(function (a) {
     if (a.hostname && a.hostname !== location.hostname && !a.getAttribute("rel")) {
