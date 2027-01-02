@@ -462,7 +462,6 @@ html[data-theme="light"] .hero-bg::after {
 .f-card:hover, .d-card:hover, .lic-card:hover, .upg-card:hover, .train-card:hover, .step:hover, .c-card:hover {
   transform: translateY(-3px); border-color: var(--line-strong); box-shadow: var(--shadow-1);
 }
-.lic-card.is-featured:hover { border-color: color-mix(in srgb, var(--accent-2) 62%, transparent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-2) 28%, transparent), var(--shadow-2); }
 .f-icon {
   display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px;
   background: var(--accent-weak); border: 1px solid var(--line);
@@ -696,23 +695,12 @@ body.sticky-active { padding-bottom: 78px; }
   padding: 26px; border: 1px solid var(--line); border-radius: var(--r-lg);
   background: color-mix(in srgb, var(--surface) 86%, transparent);
 }
-.lic-card.is-featured {
-  border-color: color-mix(in srgb, var(--accent-2) 45%, transparent);
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent-2) 18%, transparent), var(--shadow-1);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--accent-2) 10%, transparent), transparent 45%),
-    color-mix(in srgb, var(--surface) 92%, transparent);
-}
 .lic-tag {
   position: absolute; top: 14px; right: 14px;
   font-size: .66rem; font-weight: 700; letter-spacing: .03em;
   padding: 4px 8px; border-radius: 6px;
-  color: var(--accent); background: var(--accent-weak);
-  border: 1px solid rgba(108, 140, 255, .3);
-}
-.lic-card.is-featured .lic-tag {
   color: var(--accent-2); background: var(--accent-2-weak);
-  border-color: color-mix(in srgb, var(--accent-2) 40%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-2) 40%, transparent);
 }
 .lic-card h3 { font-size: 1.08rem; padding-right: 76px; color: var(--accent-2); }
 .sec-head.has-media { display: flex; align-items: flex-start; justify-content: space-between; gap: 32px; }
