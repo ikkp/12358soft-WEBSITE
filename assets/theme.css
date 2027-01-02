@@ -705,7 +705,7 @@ body.sticky-active { padding-bottom: 78px; }
 }
 .lic-tag {
   position: absolute; top: 14px; right: 14px;
-  font-size: .66rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  font-size: .66rem; font-weight: 700; letter-spacing: .03em;
   padding: 4px 8px; border-radius: 6px;
   color: var(--accent); background: var(--accent-weak);
   border: 1px solid rgba(108, 140, 255, .3);
