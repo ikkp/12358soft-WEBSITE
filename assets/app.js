@@ -570,7 +570,7 @@
     });
   }
 
-  /* ---------- καρουζέλ «Εικόνες» προϊόντος ---------- */
+  /* ---------- καρουζέλ «Εικόνες» προϊόντος (3 στη σειρά) ---------- */
   $$("[data-carousel]").forEach(function (car) {
     var track = $("[data-carousel-track]", car);
     if (!track) return;
@@ -579,26 +579,44 @@
     var dotsBox = $("[data-carousel-dots]", car);
     var dots = [];
     var cur = 0;
-    function step() { return slides[0].getBoundingClientRect().width + 16; }
+    function gap() { return 16; }
+    function step() { return slides[0].getBoundingClientRect().width + gap(); }
+    function maxIdx() {
+      var vis = Math.max(1, Math.round((track.clientWidth + gap()) / step()));
+      return Math.max(0, slides.length - vis);
+    }
     function paint() {
       dots.forEach(function (d, i) {
         d.classList.toggle("is-active", i === cur);
         d.setAttribute("aria-current", i === cur ? "true" : "false");
       });
     }
-    function go(i, instant) {
-      cur = (i + slides.length) % slides.length;
-      track.scrollTo({ left: cur * step(), behavior: instant ? "auto" : "smooth" });
+    function go(i) {
+      var n = maxIdx() + 1;
+      cur = ((i % n) + n) % n;
+      track.scrollTo({ left: cur * step(), behavior: "smooth" });
       paint();
     }
-    if (dotsBox) {
-      slides.forEach(function (_, i) {
-        var d = document.createElement("button");
-        d.type = "button"; d.className = "car-dot";
-        d.setAttribute("aria-label", "Εικόνα " + (i + 1));
-        d.addEventListener("click", function () { go(i); restart(); });
-        dotsBox.appendChild(d); dots.push(d);
-      });
+    function buildDots() {
+      var n = maxIdx() + 1;
+      var show = n > 1;
+      $$(".car-btn", car).forEach(function (b) { b.style.display = show ? "" : "none"; });
+      if (dotsBox) {
+        dotsBox.style.display = show ? "" : "none";
+        if (dots.length === n) { if (cur > n - 1) cur = n - 1; paint(); return; }
+        dotsBox.innerHTML = "";
+        dots = [];
+        for (var k = 0; k < n; k++) {
+          (function (idx) {
+            var d = document.createElement("button");
+            d.type = "button"; d.className = "car-dot";
+            d.setAttribute("aria-label", "Θέση " + (idx + 1));
+            d.addEventListener("click", function () { go(idx); restart(); });
+            dotsBox.appendChild(d); dots.push(d);
+          })(k);
+        }
+      }
+      if (cur > n - 1) cur = n - 1;
       paint();
     }
     $$("[data-carousel-nav]", car).forEach(function (btn) {
@@ -610,14 +628,15 @@
     track.addEventListener("scroll", function () {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(function () {
-        var i = Math.round(track.scrollLeft / step());
-        if (i !== cur && i >= 0 && i < slides.length) { cur = i; paint(); }
+        var m = maxIdx();
+        var i = Math.min(Math.round(track.scrollLeft / step()), m);
+        if (i !== cur) { cur = i; paint(); }
       });
     }, { passive: true });
     var timer = null, paused = false;
     function restart() {
       if (timer) clearInterval(timer);
-      timer = slides.length > 1 ? setInterval(function () {
+      timer = maxIdx() > 0 ? setInterval(function () {
         if (paused || document.hidden || $(".lightbox[open]")) return;
         go(cur + 1);
       }, 6000) : null;
@@ -628,6 +647,12 @@
       paused = true;
       setTimeout(function () { paused = false; }, 5000);
     });
+    var rt = 0;
+    window.addEventListener("resize", function () {
+      clearTimeout(rt);
+      rt = setTimeout(function () { buildDots(); restart(); }, 150);
+    });
+    buildDots();
     restart();
   });
 
